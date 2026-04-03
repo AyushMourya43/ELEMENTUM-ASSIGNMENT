@@ -1,0 +1,192 @@
+.services {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.services__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.services__header {
+  position: relative;
+  margin-bottom: 56px;
+}
+
+.services__curve {
+  position: absolute;
+  top: -20px;
+  right: -40px;
+  width: 55%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+
+.services.in-view .services__curve {
+  opacity: 1;
+}
+
+/* Section title */
+.services__title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1a1a1a;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.services.in-view .services__title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.services__can {
+  position: relative;
+  display: inline-block;
+}
+.services__can::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: -4px;
+  right: -4px;
+  height: 40%;
+  background: #b8e6c8;
+  opacity: 0.55;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.services__offer {
+  position: relative;
+  display: inline-block;
+}
+.services__offer::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #E8A840 0px,
+    #E8A840 18px,
+    transparent 18px,
+    transparent 20px
+  );
+  opacity: 0.7;
+  z-index: -1;
+}
+
+/* List */
+.services__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.services__row {
+  display: grid;
+  grid-template-columns: 220px 1fr 56px;
+  align-items: center;
+  padding: 28px 20px;
+  border-top: 1px solid #e5e5e5;
+  cursor: pointer;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease, padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services.in-view .services__row {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.services__row:last-child {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.services__row.is-hovered {
+  background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+  padding-left: 28px;
+  padding-right: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.services__category {
+  font-size: 0.8rem;
+  color: #999;
+  line-height: 1.5;
+  padding-right: 16px;
+}
+
+.services__row-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.services__row.is-hovered .services__row-title {
+  color: #E8574A;
+}
+
+.services__emoji {
+  font-size: 1.15rem;
+}
+
+.services__arrow {
+  font-size: 1.3rem;
+  color: #1a1a1a;
+  justify-self: end;
+  transition: transform 0.3s ease, color 0.2s ease;
+  display: inline-block;
+}
+
+.services__row.is-hovered .services__arrow {
+  transform: translateX(8px);
+  color: #E8574A;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .services { padding: 80px 0; }
+  .services__inner { padding: 0 24px; }
+  .services__title { margin-bottom: 44px; }
+  .services__row { grid-template-columns: 180px 1fr 40px; padding: 20px 16px; }
+  .services__category { font-size: 0.75rem; }
+  .services__row-title { font-size: clamp(1rem, 2vw, 1.3rem); }
+}
+
+@media (max-width: 768px) {
+  .services__row { grid-template-columns: 1fr 40px; }
+  .services__category { display: none; }
+  .services__curve { display: none; }
+}
+
+@media (max-width: 600px) {
+  .services { padding: 70px 0; }
+  .services__inner { padding: 0 20px; }
+  .services__row { grid-template-columns: 1fr; gap: 12px; padding: 18px 16px; }
+  .services__row-title { font-size: 1rem; order: 1; }
+  .services__category { font-size: 0.7rem; order: 2; display: block; }
+  .services__arrow { order: 3; justify-self: start; font-size: 1.1rem; }
+  .services__row.is-hovered { padding-left: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 480px) {
+  .services { padding: 60px 0; }
+  .services__inner { padding: 0 16px; }
+  .services__row { padding: 16px 12px; }
+  .services__row-title { font-size: 0.95rem; }
+  .services__category { font-size: 0.65rem; }
+  .services__arrow { font-size: 1rem; }
+}

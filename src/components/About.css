@@ -1,0 +1,256 @@
+about {
+  padding: 80px 0;
+  background: hsl(var(--background));
+  overflow: hidden;
+}
+
+.about__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+}
+
+/* Rows */
+.about__row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.about__row--top {
+  justify-content: space-between;
+}
+
+.about__row--bottom {
+  justify-content: space-between;
+  margin-top: -20px;
+}
+
+/* Text blocks */
+.about__text {
+  flex: 1;
+  max-width: 420px;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.about__text--left {
+  transform: translateX(-30px);
+}
+
+.about__text--right {
+  transform: translateX(30px);
+}
+
+.about.in-view .about__text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.about__title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 18px;
+  color: hsl(var(--foreground));
+}
+
+.about__highlight {
+  position: relative;
+  display: inline;
+}
+
+.about__highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: #F5C842;
+  opacity: 0.6;
+  z-index: -1;
+  border-radius: 2px;
+}
+
+.about__highlight--blue::after {
+  background: #7EC8E3;
+  opacity: 0.5;
+  height: 6px;
+}
+
+.about__body {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.about__readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  text-decoration: none;
+  transition: gap 0.25s;
+}
+
+.about__readmore:hover {
+  gap: 18px;
+}
+
+.about__dash {
+  display: inline-block;
+  width: 40px;
+  height: 1.5px;
+  background: hsl(var(--foreground));
+  transition: width 0.25s;
+}
+
+.about__readmore:hover .about__dash {
+  width: 56px;
+}
+
+/* Visual blocks */
+.about__visual {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+
+.about__visual--right {
+  transform: translateX(30px);
+  justify-content: flex-end;
+}
+
+.about__visual--left {
+  transform: translateX(-30px);
+  justify-content: flex-start;
+}
+
+.about.in-view .about__visual {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Circular images */
+.about__circle {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+}
+
+.about__circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about__circle:hover img {
+  transform: scale(1.05);
+}
+
+/* Triangles */
+.about__tri {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 0;
+}
+
+.about__tri--top {
+  top: -20px;
+  right: -10px;
+  border-left: 55px solid transparent;
+  border-right: 55px solid transparent;
+  border-bottom: 95px solid #E8574A;
+  opacity: 0.85;
+  transform: rotate(15deg);
+}
+
+.about__tri--bottom {
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 55px solid transparent;
+  border-right: 55px solid transparent;
+  border-bottom: 95px solid #E8574A;
+  opacity: 0.85;
+}
+
+/* Connecting curve */
+.about__curve {
+  display: block;
+  width: 100%;
+  height: 160px;
+  margin: -40px 0;
+  position: relative;
+  z-index: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about__row {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .about__row--bottom {
+    margin-top: 0;
+  }
+
+  .about__text {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .about__circle {
+    width: 260px;
+    height: 260px;
+  }
+
+  .about__curve {
+    height: 100px;
+    margin: -20px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding: 60px 0;
+  }
+
+  .about__container {
+    padding: 0 20px;
+  }
+
+  .about__circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .about__title {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+  }
+
+  .about__tri--top,
+  .about__tri--bottom {
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 70px solid #E8574A;
+  }
+}
